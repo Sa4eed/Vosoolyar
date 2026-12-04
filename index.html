@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وصول‌یار | مدیریت مطالبات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f1f5f9;color:#172554}
+header{background:#123c78;color:white;padding:25px 7%;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:25px}
+header span{color:#bfdbfe;font-size:13px}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+h2{font-size:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 12px #00000009}
+.card p{color:#64748b;font-size:13px}
+.card strong{font-size:25px;color:#1d4ed8}
+.panel{background:white;margin-top:22px;padding:22px;border-radius:14px}
+input,button{padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit}
+input{width:100%;margin:7px 0}
+button{background:#1d4ed8;color:white;cursor:pointer;border:0;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{text-align:right;padding:13px;border-bottom:1px solid #e2e8f0;font-size:13px}
+th{color:#64748b}
+.status{color:#dc2626}
+footer{text-align:center;padding:30px;color:#64748b;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div>
+<h1>وصول‌یار</h1>
+<span>دستیار هوشمند مدیریت و وصول مطالبات</span>
+</div>
+<div>پنل مدیریت کسب‌وکار</div>
+</header>
+
+<main>
+<h2>داشبورد مدیریتی</h2>
+<p>خلاصه وضعیت مطالبات و فاکتورهای شما</p>
+
+<section class="cards">
+<div class="card">
+<p>کل مطالبات</p>
+<strong id="total">۱۵۰,۰۰۰,۰۰۰</strong>
+</div>
+<div class="card">
+<p>مطالبات وصول‌شده</p>
+<strong id="paid">۵۰,۰۰۰,۰۰۰</strong>
+</div>
+<div class="card">
+<p>مانده مطالبات</p>
+<strong id="remaining">۱۰۰,۰۰۰,۰۰۰</strong>
+</div>
+<div class="card">
+<p>تعداد فاکتورها</p>
+<strong id="count">۲</strong>
+</div>
+</section>
+
+<section class="panel">
+<h2>ثبت فاکتور جدید</h2>
+<input id="customer" placeholder="نام مشتری">
+<input id="amount" type="number" placeholder="مبلغ فاکتور (تومان)">
+<input id="due" type="date">
+<button onclick="addInvoice()">ثبت فاکتور</button>
+</section>
+
+<section class="panel">
+<h2>فهرست مطالبات</h2>
+<table>
+<thead>
+<tr>
+<th>مشتری</th>
+<th>مبلغ (تومان)</th>
+<th>سررسید</th>
+<th>وضعیت</th>
+</tr>
+</thead>
+<tbody id="invoices">
+<tr><td>شرکت آریا</td><td>۱۰۰,۰۰۰,۰۰۰</td><td>۱۴۰۵/۰۹/۲۰</td><td class="status">پرداخت‌نشده</td></tr>
+<tr><td>فروشگاه پارس</td><td>۵۰,۰۰۰,۰۰۰</td><td>۱۴۰۵/۰۹/۲۵</td><td class="status">پرداخت‌نشده</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+
+<footer>VosoolYar © 2026 | سامانه مدیریت مطالبات</footer>
+
+<script>
+let invoices = JSON.parse(localStorage.getItem("vosoolyar") || "[]");
+
+function addInvoice(){
+ const name=document.getElementById("customer").value.trim();
+ const amount=Number(document.getElementById("amount").value);
+ const due=document.getElementById("due").value;
+ if(!name || amount<=0 || !due){
+  alert("لطفاً تمام اطلاعات را صحیح وارد کنید");
+  return;
+ }
+ invoices.push({name,amount,due});
+ localStorage.setItem("vosoolyar",JSON.stringify(invoices));
+ document.getElementById("customer").value="";
+ document.getElementById("amount").value="";
+ document.getElementById("due").value="";
+ render();
+}
+
+function render(){
+ const tbody=document.getElementById("invoices");
+ tbody.innerHTML="";
+ let total=150000000, count=2;
+ invoices.forEach(item=>{
+  total+=item.amount;
+  count++;
+  tbody.innerHTML+=`<tr><td>${item.name}</td><td>${item.amount.toLocaleString("fa-IR")}</td><td>${item.due}</td><td class="status">پرداخت‌نشده</td></tr>`;
+ });
+ document.getElementById("total").textContent=total.toLocaleString("fa-IR");
+ document.getElementById("remaining").textContent=total.toLocaleString("fa-IR");
+ document.getElementById("count").textContent=count.toLocaleString("fa-IR");
+}
+render();
+</script>
+</body>
+</html>
