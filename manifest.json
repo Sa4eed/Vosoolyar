@@ -1,0 +1,11 @@
+{
+  "name": "وصول‌یار - دستیار مدیریت و وصول مطالبات",
+  "short_name": "وصول‌یار",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fc",
+  "theme_color": "#101d3a",
+  "description": "مدیریت فاکتورها، مشتریان و وصول مطالبات"
+}
