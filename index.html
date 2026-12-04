@@ -3,223 +3,399 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>وصول‌یار | مدیریت مطالبات</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وصول‌یار | مدیریت هوشمند مطالبات</title>
 <style>
+:root{--bg:#f3f6fc;--panel:#fff;--text:#172554;--muted:#64748b;--blue:#2563eb;--line:#e2e8f0}
+body.dark{--bg:#101827;--panel:#1e293b;--text:#f1f5f9;--muted:#a8b4c7;--line:#334155}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial;transition:.2s}
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172554;font-family:Tahoma,Arial}
-header{background:#123c78;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center}
-header h1{margin:0;font-size:25px}
-header small{color:#bfdbfe}
-main{max-width:1100px;margin:30px auto;padding:0 18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.card,.panel{background:white;border-radius:14px;padding:22px;box-shadow:0 3px 15px #00000008;margin-bottom:18px}
-.card p{color:#64748b;font-size:13px}
-.card strong{font-size:23px;color:#1d4ed8}
-input{width:100%;padding:13px;margin:7px 0;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit}
-button{background:#1d4ed8;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer;font-family:inherit;margin:4px}
-button.danger{background:#dc2626}
+button,input,select,textarea{font-family:inherit}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:235px;background:#102e59;color:white;padding:25px 15px;flex-shrink:0}
+.logo{font-size:25px;font-weight:bold;padding:8px 12px}
+.logo small{display:block;font-size:11px;color:#a9c6f5;margin-top:8px}
+.nav{margin-top:30px}
+.nav button{display:block;width:100%;text-align:right;background:transparent;color:#dbeafe;border:0;padding:13px;border-radius:9px;margin:5px 0;cursor:pointer;font-size:14px}
+.nav button.active,.nav button:hover{background:#2563eb;color:white}
+.main{flex:1;min-width:0;padding:25px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:25px}
+.top h1{margin:0;font-size:23px}
+.sub{color:var(--muted);font-size:13px;margin-top:8px}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;cursor:pointer;margin:3px}
+button:hover{filter:brightness(1.08)}
+button.gray{background:#64748b}
 button.green{background:#15803d}
-button:disabled{opacity:.5;cursor:not-allowed}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{text-align:right;padding:13px;border-bottom:1px solid #e2e8f0;font-size:13px}
-th{color:#64748b}
-.table-wrap{overflow-x:auto}
-#message{padding:10px;color:#166534}
-footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
+button.red{background:#dc2626}
+button.orange{background:#d97706}
+input,select,textarea{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:12px;width:100%;margin:6px 0}
+label{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:20px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;margin-bottom:17px;box-shadow:0 5px 18px #00000008}
+.card span{color:var(--muted);font-size:13px}
+.card strong{display:block;font-size:22px;color:var(--blue);margin-top:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.view{display:none}.view.active{display:block}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:13px 10px;text-align:right;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted)}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#dbeafe;color:#1d4ed8;font-size:11px}
+body.dark .tag{background:#263e66;color:#bfdbfe}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.bar{height:12px;background:var(--line);border-radius:20px;overflow:hidden;margin:9px 0}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:20px}
+#notice{padding:12px;color:#15803d;font-size:13px}
+.small{font-size:12px;color:var(--muted)}
+.music{position:fixed;bottom:15px;left:15px;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:14px;width:235px;box-shadow:0 5px 20px #0002}
+.music audio{width:100%;height:35px}
+.music input{font-size:11px;padding:7px}
+.colorbtn{width:28px;height:28px;border-radius:50%;padding:0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:750px){
+ .layout{display:block}.sidebar{width:100%;padding:12px}
+ .logo{font-size:20px}.nav{display:flex;overflow-x:auto;margin-top:8px}
+ .nav button{white-space:nowrap;width:auto;padding:10px}
+ .main{padding:17px}
+ .music{position:static;width:100%;margin:15px 0}
+}
 </style>
 </head>
 <body>
-<header>
-<div><h1>وصول‌یار</h1><small>دستیار مدیریت و وصول مطالبات</small></div>
-<span>پنل مدیریت کسب‌وکار</span>
+<div class="layout">
+<aside class="sidebar">
+ <div class="logo">وصول‌یار<small>سامانه هوشمند مدیریت مطالبات</small></div>
+ <nav class="nav">
+  <button class="active" onclick="showView('dashboard',this)">▦ داشبورد</button>
+  <button onclick="showView('invoices',this)">▤ فاکتورها</button>
+  <button onclick="showView('customers',this)">♙ مشتریان</button>
+  <button onclick="showView('follow',this)">◷ پیگیری مطالبات</button>
+  <button onclick="showView('reports',this)">▥ گزارش‌ها</button>
+  <button onclick="showView('settings',this)">⚙ تنظیمات</button>
+  <button onclick="showView('contact',this)">☎ تماس با مدیریت</button>
+ </nav>
+</aside>
+
+<main class="main">
+<header class="top">
+ <div><h1 id="pageTitle">داشبورد مدیریتی</h1><div class="sub">مدیریت یکپارچه فاکتورها و مطالبات کسب‌وکار</div></div>
+ <button class="gray" onclick="toggleTheme()">☾ تغییر تم</button>
 </header>
 
-<main>
-<h2>داشبورد مدیریتی</h2>
-<p>گزارش زنده وضعیت مطالبات</p>
+<div id="notice">در حال اتصال به وب‌سرویس...</div>
 
-<section class="cards">
-<div class="card"><p>کل مطالبات</p><strong id="total">۰</strong></div>
-<div class="card"><p>وصول‌شده</p><strong id="paid">۰</strong></div>
-<div class="card"><p>مانده بدهی</p><strong id="remaining">۰</strong></div>
-<div class="card"><p>تعداد فاکتورها</p><strong id="count">۰</strong></div>
+<section id="dashboard" class="view active">
+ <div class="cards">
+  <div class="card"><span>کل مطالبات</span><strong id="total">۰</strong></div>
+  <div class="card"><span>وصول‌شده</span><strong id="paid">۰</strong></div>
+  <div class="card"><span>مانده بدهی</span><strong id="remaining">۰</strong></div>
+  <div class="card"><span>تعداد فاکتورها</span><strong id="count">۰</strong></div>
+  <div class="card"><span>تعداد مشتریان</span><strong id="customerCount">۰</strong></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><h3>وضعیت وصول مطالبات</h3><div id="progressText"></div><div class="bar"><i id="progress" style="width:0%"></i></div><p class="small">نسبت پرداخت‌شده به کل مطالبات</p></div>
+  <div class="panel"><h3>دسترسی سریع</h3>
+   <button onclick="showView('invoices')">ثبت فاکتور جدید</button>
+   <button class="green" onclick="showView('customers')">ثبت مشتری جدید</button>
+   <button class="orange" onclick="showView('follow')">مشاهده مطالبات معوق</button>
+  </div>
+ </div>
+ <div class="panel"><h3>آخرین فاکتورها</h3><div class="tablewrap"><table><thead><tr><th>مشتری</th><th>مبلغ</th><th>مانده</th><th>سررسید</th></tr></thead><tbody id="recent"></tbody></table></div></div>
 </section>
 
-<section class="panel">
-<h3>ثبت فاکتور جدید</h3>
-<input id="customer" placeholder="نام مشتری">
-<input id="amount" type="number" min="1" placeholder="مبلغ فاکتور به تومان">
-<label>تاریخ سررسید</label>
-<input id="due" type="date">
-<button onclick="addInvoice()">ثبت فاکتور</button>
+<section id="invoices" class="view">
+ <div class="panel">
+  <h3>ثبت فاکتور جدید</h3>
+  <div class="grid2">
+   <div><label>نام مشتری</label><input id="invCustomer" placeholder="نام مشتری"></div>
+   <div><label>مبلغ فاکتور به تومان</label><input id="invAmount" type="number" min="1" placeholder="مثلاً 15000000"></div>
+   <div><label>تاریخ سررسید</label><input id="invDue" type="date"></div>
+   <div><label>وعده پرداخت مشتری</label><input id="invPromise" type="date"></div>
+  </div>
+  <label>توضیحات</label><input id="invDesc" placeholder="توضیحات فاکتور">
+  <button onclick="saveInvoice()">ثبت فاکتور</button>
+  <input type="hidden" id="editInvoiceId">
+ </div>
+ <div class="panel"><h3>فهرست فاکتورها</h3><div class="tablewrap"><table>
+ <thead><tr><th>مشتری</th><th>مبلغ</th><th>پرداخت‌شده</th><th>مانده</th><th>سررسید</th><th>وعده پرداخت</th><th>عملیات</th></tr></thead>
+ <tbody id="invoiceRows"></tbody></table></div></div>
 </section>
 
-<section class="panel">
-<h3>فهرست مطالبات</h3>
-<div id="message">در حال دریافت اطلاعات...</div>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>مشتری</th><th>مبلغ</th><th>پرداخت‌شده</th>
-<th>مانده</th><th>سررسید</th><th>عملیات</th>
-</tr>
-</thead>
-<tbody id="invoices"></tbody>
-</table>
+<section id="customers" class="view">
+ <div class="panel">
+  <h3>ثبت اطلاعات مشتری</h3>
+  <div class="grid2">
+   <div><label>نام مشتری</label><input id="custName" placeholder="نام و نام خانوادگی"></div>
+   <div><label>شماره موبایل</label><input id="custPhone" placeholder="09xxxxxxxxx"></div>
+   <div><label>نام کسب‌وکار</label><input id="custBusiness" placeholder="نام فروشگاه یا شرکت"></div>
+   <div><label>توضیحات</label><input id="custNotes" placeholder="اطلاعات تکمیلی"></div>
+  </div>
+  <input type="hidden" id="editCustomerId">
+  <button onclick="saveCustomer()">ذخیره مشتری</button>
+ </div>
+ <div class="panel"><h3>دفتر مشتریان</h3><div class="tablewrap"><table>
+ <thead><tr><th>نام</th><th>موبایل</th><th>کسب‌وکار</th><th>سوابق بدهی</th><th>عملیات</th></tr></thead>
+ <tbody id="customerRows"></tbody></table></div></div>
+</section>
+
+<section id="follow" class="view">
+ <div class="panel"><h3>مطالبات معوق و نزدیک به سررسید</h3>
+ <p class="small">برای فاکتورهای دارای مانده، پیام پیگیری آماده کن.</p>
+ <div class="tablewrap"><table><thead><tr><th>مشتری</th><th>مانده</th><th>سررسید</th><th>وضعیت</th><th>پیگیری</th></tr></thead><tbody id="followRows"></tbody></table></div>
+ </div>
+</section>
+
+<section id="reports" class="view">
+ <div class="cards">
+  <div class="card"><span>کل فاکتورها</span><strong id="rCount">۰</strong></div>
+  <div class="card"><span>مجموع پرداخت‌ها</span><strong id="rPaid">۰</strong></div>
+  <div class="card"><span>مانده کل</span><strong id="rRemain">۰</strong></div>
+ </div>
+ <div class="panel"><h3>گزارش مالی</h3><p>گزارش فاکتورها را به صورت فایل CSV دریافت کن؛ این فایل با Excel باز می‌شود.</p><button onclick="downloadReport()">دریافت گزارش</button></div>
+</section>
+
+<section id="settings" class="view">
+ <div class="panel">
+  <h3>شخصی‌سازی ظاهر</h3>
+  <button onclick="setTheme('light')">تم روشن</button>
+  <button class="gray" onclick="setTheme('dark')">تم تاریک</button>
+  <p>انتخاب رنگ اصلی:</p>
+  <button class="colorbtn" style="background:#2563eb" onclick="setColor('#2563eb')"></button>
+  <button class="colorbtn" style="background:#0f766e" onclick="setColor('#0f766e')"></button>
+  <button class="colorbtn" style="background:#7c3aed" onclick="setColor('#7c3aed')"></button>
+  <button class="colorbtn" style="background:#be123c" onclick="setColor('#be123c')"></button>
+ </div>
+ <div class="panel"><h3>شماره مدیریت</h3><label>شماره تماس مدیر</label><input id="adminPhone" placeholder="شماره تماس را وارد کن"><button onclick="savePhone()">ذخیره شماره</button></div>
+</section>
+
+<section id="contact" class="view">
+ <div class="panel"><h3>ارتباط با مدیریت وصول‌یار</h3>
+ <p>برای ارتباط تلفنی با مدیر سامانه از دکمه زیر استفاده کن.</p>
+ <input id="contactPhone" placeholder="شماره تماس مدیریت">
+ <button onclick="callAdmin()">تماس با مدیریت</button>
+ <p class="small">شماره تماس از بخش تنظیمات قابل تغییر است.</p>
+ </div>
+</section>
+
+<footer>VosoolYar © 2026 | سامانه مدیریت هوشمند مطالبات</footer>
+
+<div class="music">
+ <strong>♫ پخش موسیقی</strong>
+ <input type="file" id="musicFile" accept="audio/*">
+ <audio id="player" controls></audio>
+ <div class="small">موسیقی دلخواه خودت را از دستگاه انتخاب کن.</div>
 </div>
-</section>
 </main>
-
-<footer>VosoolYar © 2026 | سامانه مدیریت مطالبات</footer>
+</div>
 
 <script>
 const API="https://vosoolyar.onrender.com";
+let invoices=[], customers=[];
 
 const money=n=>Number(n||0).toLocaleString("fa-IR")+" تومان";
+const $=id=>document.getElementById(id);
 
 async function request(path,options={}){
- const response=await fetch(API+path,{
+ const r=await fetch(API+path,{
   ...options,
-  headers:{
-   "Content-Type":"application/json",
-   ...(options.headers||{})
-  }
+  headers:{"Content-Type":"application/json",...(options.headers||{})}
  });
- const data=await response.json();
- if(!response.ok)throw new Error(data.detail||"خطا در ارتباط با سرور");
- return data;
+ const d=await r.json();
+ if(!r.ok)throw new Error(d.detail||"خطا در ارتباط با سرور");
+ return d;
 }
+function notice(t){$("notice").textContent=t}
 
-function message(text){
- document.getElementById("message").textContent=text;
+function showView(id,btn){
+ document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ const titles={dashboard:"داشبورد مدیریتی",invoices:"مدیریت فاکتورها",customers:"مدیریت مشتریان",follow:"پیگیری مطالبات",reports:"گزارش‌های مالی",settings:"تنظیمات برنامه",contact:"تماس با مدیریت"};
+ $("pageTitle").textContent=titles[id];
+}
+function setTheme(t){
+ document.body.classList.toggle("dark",t==="dark");
+ localStorage.setItem("vyTheme",t);
+}
+function toggleTheme(){setTheme(document.body.classList.contains("dark")?"light":"dark")}
+function setColor(c){
+ document.documentElement.style.setProperty("--blue",c);
+ localStorage.setItem("vyColor",c);
+}
+if(localStorage.getItem("vyTheme"))setTheme(localStorage.getItem("vyTheme"));
+if(localStorage.getItem("vyColor"))setColor(localStorage.getItem("vyColor"));
+$("adminPhone").value=localStorage.getItem("vyPhone")||"";
+$("contactPhone").value=$("adminPhone").value;
+
+function savePhone(){
+ const p=$("adminPhone").value.trim();
+ localStorage.setItem("vyPhone",p);
+ $("contactPhone").value=p;
+ notice("شماره مدیریت ذخیره شد");
+}
+function callAdmin(){
+ const p=$("contactPhone").value.trim();
+ if(!p){notice("ابتدا شماره مدیریت را در تنظیمات وارد کن");return}
+ location.href="tel:"+p;
 }
 
 async function load(){
  try{
-  const [s,items]=await Promise.all([
-   request("/summary"),
-   request("/invoices")
+  const [s,inv,cus]=await Promise.all([
+   request("/summary"),request("/invoices"),request("/customers")
   ]);
-
-  document.getElementById("total").textContent=money(s.total_receivables);
-  document.getElementById("paid").textContent=money(s.total_paid);
-  document.getElementById("remaining").textContent=money(s.remaining);
-  document.getElementById("count").textContent=Number(s.invoice_count).toLocaleString("fa-IR");
-
-  const tbody=document.getElementById("invoices");
-  tbody.innerHTML="";
-
-  items.forEach(i=>{
-   const tr=document.createElement("tr");
-   const remaining=Math.max(0,Number(i.amount)-Number(i.paid));
-
-   [i.customer,money(i.amount),money(i.paid),money(remaining),i.due_date]
-   .forEach(v=>{
-    const td=document.createElement("td");
-    td.textContent=v;
-    tr.appendChild(td);
-   });
-
-   const td=document.createElement("td");
-
-   const pay=document.createElement("button");
-   pay.className="green";
-   pay.textContent="ثبت پرداخت";
-   pay.disabled=remaining<=0;
-   pay.onclick=()=>addPayment(i.id,remaining);
-
-   const del=document.createElement("button");
-   del.className="danger";
-   del.textContent="حذف";
-   del.onclick=()=>deleteInvoice(i.id);
-
-   td.append(pay,del);
-   tr.appendChild(td);
-   tbody.appendChild(tr);
-  });
-
-  message("اطلاعات با موفقیت از وب‌سرویس دریافت شد");
-
- }catch(e){
-  message("خطا در ارتباط با سرور: "+e.message);
- }
+  invoices=inv;customers=cus;
+  $("total").textContent=money(s.total_receivables);
+  $("paid").textContent=money(s.total_paid);
+  $("remaining").textContent=money(s.remaining);
+  $("count").textContent=Number(s.invoice_count).toLocaleString("fa-IR");
+  $("customerCount").textContent=Number(s.customer_count).toLocaleString("fa-IR");
+  $("rCount").textContent=s.invoice_count;
+  $("rPaid").textContent=money(s.total_paid);
+  $("rRemain").textContent=money(s.remaining);
+  const percent=s.total_receivables?Math.round(s.total_paid/s.total_receivables*100):0;
+  $("progress").style.width=percent+"%";
+  $("progressText").textContent="درصد وصول: "+percent+"٪";
+  renderInvoices();renderCustomers();renderFollow();
+  $("recent").innerHTML=inv.slice(0,5).map(i=>`<tr><td>${esc(i.customer)}</td><td>${money(i.amount)}</td><td>${money(i.amount-i.paid)}</td><td>${esc(i.due_date||"-")}</td></tr>`).join("");
+  notice("اطلاعات با موفقیت از وب‌سرویس دریافت شد");
+ }catch(e){notice("خطا: "+e.message)}
+}
+function esc(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-async function addInvoice(){
- const customer=document.getElementById("customer").value.trim();
- const amount=Number(document.getElementById("amount").value);
- const due_date=document.getElementById("due").value;
-
- if(!customer||amount<=0||!due_date){
-  message("اطلاعات فاکتور را کامل وارد کن");
-  return;
- }
-
+async function saveInvoice(){
+ const id=$("editInvoiceId").value;
+ const customer=$("invCustomer").value.trim();
+ const amount=Number($("invAmount").value);
+ const due_date=$("invDue").value;
+ const promised_date=$("invPromise").value;
+ const description=$("invDesc").value;
+ if(!customer||amount<=0||!due_date){notice("نام مشتری، مبلغ و سررسید را وارد کن");return}
  try{
-  await request("/invoices",{
-   method:"POST",
-   body:JSON.stringify({customer,amount,due_date})
+  await request(id?"/invoices/"+id:"/invoices",{
+   method:id?"PUT":"POST",
+   body:JSON.stringify({customer,amount,due_date,promised_date,description})
   });
-
-  document.getElementById("customer").value="";
-  document.getElementById("amount").value="";
-  document.getElementById("due").value="";
-
-  message("فاکتور با موفقیت ثبت شد");
+  $("editInvoiceId").value="";
+  $("invCustomer").value="";$("invAmount").value="";
+  $("invDue").value="";$("invPromise").value="";$("invDesc").value="";
+  notice(id?"فاکتور ویرایش شد":"فاکتور ثبت شد");
   await load();
-
- }catch(e){
-  message(e.message);
- }
+ }catch(e){notice(e.message)}
+}
+function renderInvoices(){
+ $("invoiceRows").innerHTML=invoices.map(i=>{
+  const rem=Number(i.amount)-Number(i.paid);
+  return `<tr><td>${esc(i.customer)}</td><td>${money(i.amount)}</td><td>${money(i.paid)}</td><td>${money(rem)}</td><td>${esc(i.due_date)}</td><td>${esc(i.promised_date||"-")}</td><td>
+  <button onclick="editInvoice(${i.id})">ویرایش</button>
+  <button class="green" onclick="pay(${i.id})" ${rem<=0?"disabled":""}>ثبت پرداخت</button>
+  <button class="gray" onclick="history(${i.id})">سوابق</button>
+  <button class="red" onclick="delInvoice(${i.id})">حذف</button>
+  </td></tr>`;
+ }).join("");
+}
+function editInvoice(id){
+ const i=invoices.find(x=>x.id===id);if(!i)return;
+ $("editInvoiceId").value=i.id;
+ $("invCustomer").value=i.customer;
+ $("invAmount").value=i.amount;
+ $("invDue").value=i.due_date;
+ $("invPromise").value=i.promised_date||"";
+ $("invDesc").value=i.description||"";
+ showView("invoices");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+async function pay(id){
+ const i=invoices.find(x=>x.id===id);
+ const amount=Number(prompt("مبلغ پرداختی به تومان. مانده: "+money(i.amount-i.paid)));
+ if(!Number.isFinite(amount)||amount<=0)return;
+ try{await request("/invoices/"+id+"/payments",{method:"POST",body:JSON.stringify({amount})});notice("پرداخت ثبت شد");await load()}
+ catch(e){notice(e.message)}
+}
+async function history(id){
+ try{
+  const p=await request("/invoices/"+id+"/payments");
+  alert(p.length?p.map(x=>money(x.amount)+" | "+x.payment_date).join("\n"):"هنوز پرداختی ثبت نشده است");
+ }catch(e){notice(e.message)}
+}
+async function delInvoice(id){
+ if(!confirm("فاکتور حذف شود؟"))return;
+ try{await request("/invoices/"+id,{method:"DELETE"});await load();notice("فاکتور حذف شد")}
+ catch(e){notice(e.message)}
 }
 
-async function addPayment(id,remaining){
- const input=prompt(
-  "مانده بدهی: "+money(remaining)+"\nمبلغ پرداختی را به تومان وارد کن:"
- );
-
- if(input===null)return;
-
- const amount=Number(input);
-
- if(!Number.isFinite(amount)||amount<=0){
-  message("مبلغ پرداختی معتبر نیست");
-  return;
- }
-
- if(amount>remaining){
-  message("مبلغ پرداختی از مانده بدهی بیشتر است");
-  return;
- }
-
+async function saveCustomer(){
+ const id=$("editCustomerId").value;
+ const name=$("custName").value.trim();
+ if(!name){notice("نام مشتری را وارد کن");return}
+ const body={
+  name,phone:$("custPhone").value,
+  business:$("custBusiness").value,notes:$("custNotes").value
+ };
  try{
-  await request("/invoices/"+id+"/payments",{
-   method:"POST",
-   body:JSON.stringify({amount})
+  await request(id?"/customers/"+id:"/customers",{
+   method:id?"PUT":"POST",body:JSON.stringify(body)
   });
-
-  message("پرداخت با موفقیت ثبت شد");
-  await load();
-
- }catch(e){
-  message("ثبت پرداخت ناموفق بود: "+e.message);
- }
+  $("editCustomerId").value="";
+  $("custName").value="";$("custPhone").value="";
+  $("custBusiness").value="";$("custNotes").value="";
+  await load();notice("اطلاعات مشتری ذخیره شد");
+ }catch(e){notice(e.message)}
+}
+function renderCustomers(){
+ $("customerRows").innerHTML=customers.map(c=>{
+  const total=invoices.filter(i=>i.customer_id===c.id||i.customer===c.name).reduce((a,i)=>a+Number(i.amount)-Number(i.paid),0);
+  return `<tr><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.business)}</td><td>${money(total)}</td><td>
+  <button onclick="editCustomer(${c.id})">ویرایش</button>
+  <button class="gray" onclick="customerInfo(${c.id})">اطلاعات</button>
+  <button class="red" onclick="delCustomer(${c.id})">حذف</button></td></tr>`;
+ }).join("");
+}
+function editCustomer(id){
+ const c=customers.find(x=>x.id===id);if(!c)return;
+ $("editCustomerId").value=c.id;$("custName").value=c.name;
+ $("custPhone").value=c.phone;$("custBusiness").value=c.business;
+ $("custNotes").value=c.notes||"";
+ showView("customers");window.scrollTo({top:0,behavior:"smooth"});
+}
+function customerInfo(id){
+ const c=customers.find(x=>x.id===id);
+ const list=invoices.filter(i=>i.customer_id===id||i.customer===c.name);
+ alert("نام: "+c.name+"\nموبایل: "+c.phone+"\nکسب‌وکار: "+c.business+"\nتوضیحات: "+c.notes+"\nتعداد فاکتورها: "+list.length+"\nمانده بدهی: "+money(list.reduce((a,i)=>a+i.amount-i.paid,0)));
+}
+async function delCustomer(id){
+ if(!confirm("مشتری حذف شود؟ فاکتورهای او حذف نمی‌شوند."))return;
+ try{await request("/customers/"+id,{method:"DELETE"});await load();notice("مشتری حذف شد")}
+ catch(e){notice(e.message)}
 }
 
-async function deleteInvoice(id){
- if(!confirm("این فاکتور حذف شود؟"))return;
-
- try{
-  await request("/invoices/"+id,{method:"DELETE"});
-  message("فاکتور حذف شد");
-  await load();
- }catch(e){
-  message(e.message);
- }
+function renderFollow(){
+ const today=new Date().toISOString().slice(0,10);
+ const rows=invoices.filter(i=>i.amount>i.paid);
+ $("followRows").innerHTML=rows.map(i=>{
+  const late=i.due_date&&i.due_date<today;
+  const status=late?"معوق":i.due_date===today?"سررسید امروز":"در انتظار";
+  return `<tr><td>${esc(i.customer)}</td><td>${money(i.amount-i.paid)}</td><td>${esc(i.due_date)}</td><td><span class="tag">${status}</span></td><td><button onclick="remind(${i.id})">متن پیگیری</button></td></tr>`;
+ }).join("");
 }
-
+function remind(id){
+ const i=invoices.find(x=>x.id===id);
+ const txt="مشتری گرامی "+i.customer+"، با سلام. یادآوری می‌شود مانده فاکتور شما به مبلغ "+money(i.amount-i.paid)+" است. لطفاً جهت تسویه اقدام فرمایید. با تشکر.";
+ navigator.clipboard?.writeText(txt);
+ alert("متن پیگیری کپی شد:\n\n"+txt);
+}
+function downloadReport(){
+ window.open(API+"/report.csv","_blank");
+}
+$("musicFile").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;
+ $("player").src=URL.createObjectURL(f);
+ $("player").play().catch(()=>{});
+});
 load();
 </script>
 </body>
